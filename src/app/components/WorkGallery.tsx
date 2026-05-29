@@ -116,15 +116,12 @@ const projects: Project[] = [
   },
   {
     id: 10,
-    title: 'Infografica Finance App',
+    title: 'Cristella Infografica',
     category: 'Grafica e Stampa',
-    images: [
-      "https://img.rocket.new/generatedImages/rocket_gen_img_1a85aff08-1766478436967.png",
-      "https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4"
-    ],
-    alt: 'Infografica con grafici a barre arancioni su sfondo scuro',
+    images: ["/images/cristella_infografica.jpg"],
+    alt: 'Infografica brand Cristella',
     tag: 'Grafica',
-    description: 'Dati complessi semplificati in un report visivo condivisibile.'
+    description: 'Infografica informativa per la comunicazione visiva del brand.'
   },
   {
     id: 11,
@@ -209,8 +206,6 @@ function ProjectCard({ project, onClick }: { project: Project; onClick: (project
   };
 
   const isVertical = project.category === 'Social Media & Video';
-  
-  // MODIFICA: spostamento a 40%
   const imageStyle = project.id === 9 ? { objectPosition: '40% center' } : {};
 
   useEffect(() => {
