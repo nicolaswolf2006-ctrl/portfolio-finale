@@ -209,8 +209,13 @@ function ProjectCard({ project, onClick }: { project: Project; onClick: (project
   const imageStyle = project.id === 9 ? { objectPosition: '40% center' } : {};
 
   useEffect(() => {
-    // BLOCCO CAROSELLO PER ID 16
-    if (project.images.length <= 1 || isVideo(project.images[0]) || project.id === 16) return;
+    // BLOCCO FORZATO PER ID 16
+    if (project.id === 16) {
+      setCurrentSlide(0);
+      return;
+    }
+
+    if (project.images.length <= 1 || isVideo(project.images[0])) return;
     
     const interval = setInterval(() => {
       setCurrentSlide((prev) => (prev + 1) % project.images.length);
