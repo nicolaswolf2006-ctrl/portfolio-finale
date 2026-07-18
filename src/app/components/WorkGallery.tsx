@@ -209,12 +209,14 @@ function ProjectCard({ project, onClick }: { project: Project; onClick: (project
   const imageStyle = project.id === 9 ? { objectPosition: '40% center' } : {};
 
   useEffect(() => {
-    if (project.images.length <= 1 || isVideo(project.images[0])) return;
+    // BLOCCO CAROSELLO PER ID 16
+    if (project.images.length <= 1 || isVideo(project.images[0]) || project.id === 16) return;
+    
     const interval = setInterval(() => {
       setCurrentSlide((prev) => (prev + 1) % project.images.length);
     }, 6000);
     return () => clearInterval(interval);
-  }, [project.images.length]);
+  }, [project.images.length, project.id]);
 
   return (
     <div
@@ -241,7 +243,7 @@ function ProjectCard({ project, onClick }: { project: Project; onClick: (project
           </div>
         )}
         <div className="absolute inset-0 bg-gradient-to-t from-card via-card/30 to-transparent opacity-60 group-hover:opacity-80 transition-opacity duration-500 z-10" />
-        {project.images.length > 1 && !isVideo(project.images[0]) && (
+        {project.images.length > 1 && !isVideo(project.images[0]) && project.id !== 16 && (
           <div className="absolute top-3 right-3 z-20 bg-black/60 backdrop-blur-sm px-2 py-1 rounded text-[10px] font-mono text-white flex items-center gap-1 border border-white/10" style={{ borderRadius: '2px' }}>
             <Icon name="Square2StackIcon" size={12} />
             <span>{currentSlide + 1} / {project.images.length}</span>
