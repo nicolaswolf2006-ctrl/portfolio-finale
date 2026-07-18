@@ -124,6 +124,20 @@ const projects: Project[] = [
     description: 'Infografica informativa per la comunicazione visiva del brand.'
   },
   {
+    id: 16,
+    title: '16 Slides Progetto',
+    category: 'Grafica e Stampa',
+    images: [
+      "/images/1.jpg", "/images/2.jpg", "/images/3.jpg", "/images/4.jpg", 
+      "/images/5.jpg", "/images/6.jpg", "/images/7.jpg", "/images/8.jpg", 
+      "/images/9.jpg", "/images/10.jpg", "/images/11.jpg", "/images/12.jpg", 
+      "/images/13.jpg", "/images/14.jpg", "/images/15.jpg", "/images/16.jpg"
+    ],
+    alt: 'Carosello grafico 16 slide',
+    tag: 'Grafica',
+    description: 'Progetto carosello composto da 16 slide.'
+  },
+  {
     id: 11,
     title: 'Shooting Prodotto',
     category: 'Fotografie',
@@ -178,20 +192,6 @@ const projects: Project[] = [
     alt: 'Carosello fotografico Still Life',
     tag: 'Fotografia',
     description: 'Serie di quattro scatti Still Life focalizzati su composizione e illuminazione.'
-  },
-  {
-    id: 16,
-    title: '16',
-    category: 'Grafica e Stampa',
-    images: [
-      "/images/1.jpg", "/images/2.jpg", "/images/3.jpg", "/images/4.jpg", 
-      "/images/5.jpg", "/images/6.jpg", "/images/7.jpg", "/images/8.jpg", 
-      "/images/9.jpg", "/images/10.jpg", "/images/11.jpg", "/images/12.jpg", 
-      "/images/13.jpg", "/images/14.jpg", "/images/15.jpg", "/images/16.jpg"
-    ],
-    alt: 'Carosello grafico 16',
-    tag: 'Grafica',
-    description: 'Progetto carosello composto da 16 slide.'
   }
 ];
 
@@ -208,20 +208,18 @@ function ProjectCard({ project, onClick }: { project: Project; onClick: (project
   const isVertical = project.category === 'Social Media & Video';
   const imageStyle = project.id === 9 ? { objectPosition: '40% center' } : {};
 
+  // LOGICA: Blocca carosello se il numero di immagini è >= 10
   useEffect(() => {
-    // BLOCCO FORZATO PER ID 16
-    if (project.id === 16) {
+    if (project.images.length >= 10 || project.images.length <= 1 || isVideo(project.images[0])) {
       setCurrentSlide(0);
       return;
     }
-
-    if (project.images.length <= 1 || isVideo(project.images[0])) return;
     
     const interval = setInterval(() => {
       setCurrentSlide((prev) => (prev + 1) % project.images.length);
     }, 6000);
     return () => clearInterval(interval);
-  }, [project.images.length, project.id]);
+  }, [project.images.length]);
 
   return (
     <div
@@ -248,12 +246,15 @@ function ProjectCard({ project, onClick }: { project: Project; onClick: (project
           </div>
         )}
         <div className="absolute inset-0 bg-gradient-to-t from-card via-card/30 to-transparent opacity-60 group-hover:opacity-80 transition-opacity duration-500 z-10" />
-        {project.images.length > 1 && !isVideo(project.images[0]) && project.id !== 16 && (
+        
+        {/* Mostra il contatore solo se è un carosello che gira (meno di 10 slide) */}
+        {project.images.length > 1 && project.images.length < 10 && !isVideo(project.images[0]) && (
           <div className="absolute top-3 right-3 z-20 bg-black/60 backdrop-blur-sm px-2 py-1 rounded text-[10px] font-mono text-white flex items-center gap-1 border border-white/10" style={{ borderRadius: '2px' }}>
             <Icon name="Square2StackIcon" size={12} />
             <span>{currentSlide + 1} / {project.images.length}</span>
           </div>
         )}
+        
         <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-20">
           <div className="w-12 h-12 rounded-full bg-primary/90 flex items-center justify-center">
             <Icon name="MagnifyingGlassPlusIcon" size={20} className="text-white" />
@@ -330,7 +331,7 @@ export default function WorkGallery() {
       });
     }, { threshold: 0.01 });
     els.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
+    return () => window.disconnect();
   }, [activeFilter]);
 
   const handleShowAllCategory = (cat: Category) => {
