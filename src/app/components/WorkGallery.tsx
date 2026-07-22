@@ -1,241 +1,166 @@
 'use client';
 
 import React, { useState, useEffect, useRef, useCallback } from 'react';
+import { useTranslation } from 'react-i18next';
 import AppImage from '@/components/ui/AppImage';
 import Icon from '@/components/ui/AppIcon';
 
-type Category = 'Tutte' | 'Social Media & Video' | 'Meta ADS' | 'Grafica e Stampa' | 'Fotografie';
+type CategoryKey = 'tutte' | 'social' | 'metaAds' | 'grafica' | 'fotografie';
 
-interface Project {
+interface ProjectMeta {
   id: number;
-  title: string;
-  category: Exclude<Category, 'Tutte'>;
+  translationKey: string;
+  categoryKey: Exclude<CategoryKey, 'tutte'>;
   images: string[];
-  alt: string;
-  tag: string;
-  description: string;
 }
 
-const projects: Project[] = [
+const projectData: ProjectMeta[] = [
   {
     id: 1,
-    title: 'Post Merch Collection',
-    category: 'Social Media & Video',
-    images: [
-      "/images/postmerch-1.jpg",
-      "/images/postmerch-2.jpg",
-      "/images/postmerch-3.jpg",
-      "/images/postmerch-4.jpg"
-    ],
-    alt: 'Carosello promozionale collezione merchandise',
-    tag: 'Social',
-    description: 'Carosello di 4 slide per il lancio della nuova linea merch.'
+    translationKey: 'postMerch',
+    categoryKey: 'social',
+    images: ["/images/postmerch-1.jpg", "/images/postmerch-2.jpg", "/images/postmerch-3.jpg", "/images/postmerch-4.jpg"]
   },
   {
     id: 2,
-    title: 'Investimento Campagna',
-    category: 'Social Media & Video',
-    images: [
-      "/images/investimento 1.jpg",
-      "/images/investimento 2.jpg",
-      "/images/investimento 3.jpg",
-      "/images/investimento 4.jpg"
-    ],
-    alt: 'Carosello informativo su strategie di investimento',
-    tag: 'Social',
-    description: 'Carosello educativo per spiegare le strategie di investimento.'
+    translationKey: 'investimento',
+    categoryKey: 'social',
+    images: ["/images/investimento 1.jpg", "/images/investimento 2.jpg", "/images/investimento 3.jpg", "/images/investimento 4.jpg"]
   },
   {
     id: 3,
-    title: 'Dizionario Immobiliare',
-    category: 'Social Media & Video',
-    images: ["/images/DIzionario-Immobliare-1-FINALE.mp4"],
-    alt: 'Video informativo Dizionario Immobiliare',
-    tag: 'Video',
-    description: 'Pillola informativa rapida su termini tecnici del settore immobiliare.'
+    translationKey: 'dizionario',
+    categoryKey: 'social',
+    images: ["/images/DIzionario-Immobliare-1-FINALE.mp4"]
   },
   {
     id: 4,
-    title: 'Cristella Spot',
-    category: 'Social Media & Video',
-    images: ["/images/Cristella_SpotOrizzontaleFinale.mp4"],
-    alt: 'Spot video orizzontale brand Cristella',
-    tag: 'Video',
-    description: 'Spot pubblicitario per la nuova campagna Cristella.'
+    translationKey: 'cristellaSpot',
+    categoryKey: 'social',
+    images: ["/images/Cristella_SpotOrizzontaleFinale.mp4"]
   },
   {
     id: 5,
-    title: 'ADS 1 FINALE',
-    category: 'Meta ADS',
-    images: ["/images/ADS 1 FINALE.mp4"],
-    alt: 'Video Meta ADS - Campagna promozionale',
-    tag: 'Meta ADS',
-    description: 'Creatività ad alto tasso di conversione per lancio SaaS.'
+    translationKey: 'ads1',
+    categoryKey: 'metaAds',
+    images: ["/images/ADS 1 FINALE.mp4"]
   },
   {
     id: 6,
-    title: 'Finale ADS AI Content',
-    category: 'Meta ADS',
-    images: ["/images/Finale ADS AI Content.mp4"],
-    alt: 'Video Meta ADS - AI Content Campaign',
-    tag: 'Meta ADS',
-    description: 'Video ad ottimizzato per conversioni incentrato sull’Intelligenza Artificiale.'
+    translationKey: 'finaleAdsAi',
+    categoryKey: 'metaAds',
+    images: ["/images/Finale ADS AI Content.mp4"]
   },
   {
     id: 7,
-    title: 'Motion Logo Reveal',
-    category: 'Social Media & Video',
-    images: [
-      "https://images.unsplash.com/photo-1704374769740-745b6977517b",
-      "https://images.unsplash.com/photo-1550684848-fac1c5b4e853"
-    ],
-    alt: 'Frame motion graphic con elementi neon e tipografia cinetica',
-    tag: 'Motion',
-    description: 'Animazione logo cinematografica con effetti particellari.'
+    translationKey: 'motionLogo',
+    categoryKey: 'social',
+    images: ["https://images.unsplash.com/photo-1704374769740-745b6977517b", "https://images.unsplash.com/photo-1550684848-fac1c5b4e853"]
   },
   {
     id: 8,
-    title: 'Kinetic Typography Ad',
-    category: 'Social Media & Video',
-    images: [
-      "https://img.rocket.new/generatedImages/rocket_gen_img_1ae2516b6-1776063800661.png",
-      "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe"
-    ],
-    alt: 'Still frame motion graphic con lettere in volo su sfondo nero',
-    tag: 'Motion',
-    description: 'Annuncio animato text-driven per campagna fintech.'
+    translationKey: 'kineticTypography',
+    categoryKey: 'social',
+    images: ["https://img.rocket.new/generatedImages/rocket_gen_img_1ae2516b6-1776063800661.png", "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe"]
   },
   {
     id: 9,
-    title: 'Cristella Packaging',
-    category: 'Grafica e Stampa',
-    images: ["/images/Cristella_Packaging.jpg"],
-    alt: 'Design packaging brand Cristella',
-    tag: 'Grafica',
-    description: 'Progettazione grafica e sviluppo concept per il packaging di prodotto.'
+    translationKey: 'cristellaPackaging',
+    categoryKey: 'grafica',
+    images: ["/images/Cristella_Packaging.jpg"]
   },
   {
     id: 10,
-    title: 'Cristella Infografica',
-    category: 'Grafica e Stampa',
-    images: ["/images/cristella_infografica.jpg"],
-    alt: 'Infografica brand Cristella',
-    tag: 'Grafica',
-    description: 'Infografica informativa per la comunicazione visiva del brand.'
+    translationKey: 'cristellaInfografica',
+    categoryKey: 'grafica',
+    images: ["/images/cristella_infografica.jpg"]
   },
   {
     id: 16,
-    title: '16 Slides Progetto',
-    category: 'Grafica e Stampa',
-    images: [
-      "/images/1.jpg", "/images/2.jpg", "/images/3.jpg", "/images/4.jpg", 
-      "/images/5.jpg", "/images/6.jpg", "/images/7.jpg", "/images/8.jpg", 
-      "/images/9.jpg", "/images/10.jpg", "/images/11.jpg", "/images/12.jpg", 
-      "/images/13.jpg", "/images/14.jpg", "/images/15.jpg", "/images/16.jpg"
-    ],
-    alt: 'Carosello grafico 16 slide',
-    tag: 'Grafica',
-    description: 'Progetto carosello composto da 16 slide.'
+    translationKey: 'slides16',
+    categoryKey: 'grafica',
+    images: ["/images/1.jpg", "/images/2.jpg", "/images/3.jpg", "/images/4.jpg", "/images/5.jpg", "/images/6.jpg", "/images/7.jpg", "/images/8.jpg", "/images/9.jpg", "/images/10.jpg", "/images/11.jpg", "/images/12.jpg", "/images/13.jpg", "/images/14.jpg", "/images/15.jpg", "/images/16.jpg"]
   },
   {
     id: 11,
-    title: 'Shooting Prodotto',
-    category: 'Fotografie',
-    images: [
-      "https://img.rocket.new/generatedImages/rocket_gen_img_1786b3f27-1766480627236.png",
-      "https://images.unsplash.com/photo-1542038784456-1ea8e935640e"
-    ],
-    alt: 'Fotografia prodotto con illuminazione studio professionale',
-    tag: 'Fotografia',
-    description: 'Servizio fotografico prodotto per e-commerce.'
+    translationKey: 'shootingProdotto',
+    categoryKey: 'fotografie',
+    images: ["/images/ballerina1.jpg", "/images/ballerina2.jpg", "/images/ballerina3.jpg", "/images/ballerina4.jpg", "/images/ballerina5.jpg", "/images/ballerina6.jpg"]
   },
   {
     id: 12,
-    title: 'Shooting Brand',
-    category: 'Fotografie',
-    images: [
-      "https://img.rocket.new/generatedImages/rocket_gen_img_165eb2a9e-1774718153068.png",
-      "https://images.unsplash.com/photo-1509198397868-475647b2a1e5"
-    ],
-    alt: 'Fotografia brand con atmosfera cinematografica',
-    tag: 'Fotografia',
-    description: 'Servizio fotografico brand per campagna social.'
+    translationKey: 'shootingBrand',
+    categoryKey: 'fotografie',
+    images: ["/images/Foto 1.jpg", "/images/Foto 2.jpg", "/images/Foto 3.jpg", "/images/Foto 4.jpg", "/images/Foto 5.jpg", "/images/Foto 6.jpg", "/images/Foto 7.jpg", "/images/Foto 8.jpg"]
   },
   {
     id: 13,
-    title: 'Lavoro 3',
-    category: 'Meta ADS',
-    images: ["/images/lavoro 3.jpg"],
-    alt: 'Immagine Meta ADS - Progetto 3',
-    tag: 'Meta ADS',
-    description: 'Creatività statica ottimizzata per campagne di retargeting.'
+    translationKey: 'lavoro3',
+    categoryKey: 'metaAds',
+    images: ["/images/lavoro 3.jpg"]
   },
   {
     id: 14,
-    title: 'Lavoro 4',
-    category: 'Meta ADS',
-    images: ["/images/lavoro 4.png"],
-    alt: 'Immagine Meta ADS - Progetto 4',
-    tag: 'Meta ADS',
-    description: 'Sperimentazione visiva per inserzioni e brand awareness.'
+    translationKey: 'lavoro4',
+    categoryKey: 'metaAds',
+    images: ["/images/lavoro 4.png"]
   },
   {
     id: 15,
-    title: 'Progetto Still Life',
-    category: 'Fotografie',
-    images: [
-      "/images/StillLife 1.jpg",
-      "/images/StillLife 2.jpg",
-      "/images/StillLife 3.jpg",
-      "/images/StillLife 4.jpg"
-    ],
-    alt: 'Carosello fotografico Still Life',
-    tag: 'Fotografia',
-    description: 'Serie di quattro scatti Still Life focalizzati su composizione e illuminazione.'
+    translationKey: 'progettoStillLife',
+    categoryKey: 'fotografie',
+    images: ["/images/StillLife 1.jpg", "/images/StillLife 2.jpg", "/images/StillLife 3.jpg", "/images/StillLife 4.jpg"]
   }
 ];
 
-const categories: Category[] = ['Tutte', 'Social Media & Video', 'Meta ADS', 'Grafica e Stampa', 'Fotografie'];
-const contentCategories: Exclude<Category, 'Tutte'>[] = ['Social Media & Video', 'Meta ADS', 'Grafica e Stampa', 'Fotografie'];
+const categoriesList: CategoryKey[] = ['tutte', 'social', 'metaAds', 'grafica', 'fotografie'];
+const contentCategoriesKeys: Exclude<CategoryKey, 'tutte'>[] = ['social', 'metaAds', 'grafica', 'fotografie'];
 
-function ProjectCard({ project, onClick }: { project: Project; onClick: (project: Project) => void }) {
+function ProjectCard({ projectKey, images, categoryKey, onClick }: { projectKey: string; images: string[]; categoryKey: string; onClick: (project: any) => void }) {
+  const { t } = useTranslation();
   const [currentSlide, setCurrentSlide] = useState(0);
+
+  const title = t(`projects.${projectKey}.title`);
+  const description = t(`projects.${projectKey}.description`);
+  const alt = t(`projects.${projectKey}.alt`);
+  const tag = t(`projects.${projectKey}.tag`);
+
+  const projectObj = { id: projectKey, title, description, alt, tag, images, category: categoryKey };
+
   const isVideo = (src: string) => {
     const decodedSrc = decodeURIComponent(src);
     return decodedSrc.endsWith('.mp4') || decodedSrc.endsWith('.mov') || decodedSrc.endsWith('.webm');
   };
 
-  const isVertical = project.category === 'Social Media & Video';
-  const imageStyle = project.id === 9 ? { objectPosition: '40% center' } : {};
+  const isVertical = categoryKey === 'social';
+  const imageStyle = projectKey === 'cristellaPackaging' ? { objectPosition: '40% center' } : {};
 
-  // LOGICA: Blocca carosello se il numero di immagini è >= 10
   useEffect(() => {
-    if (project.images.length >= 10 || project.images.length <= 1 || isVideo(project.images[0])) {
+    if (images.length >= 10 || images.length <= 1 || isVideo(images[0])) {
       setCurrentSlide(0);
       return;
     }
-    
     const interval = setInterval(() => {
-      setCurrentSlide((prev) => (prev + 1) % project.images.length);
+      setCurrentSlide((prev) => (prev + 1) % images.length);
     }, 6000);
     return () => clearInterval(interval);
-  }, [project.images.length]);
+  }, [images]);
 
   return (
     <div
       className="work-card group relative overflow-hidden bg-card border border-border card-hover-glow cursor-pointer"
       style={{ borderRadius: '4px' }}
-      onClick={() => onClick(project)}>
+      onClick={() => onClick(projectObj)}>
       <div className={`relative overflow-hidden bg-black/20 ${isVertical ? 'aspect-[4/5]' : 'aspect-square'}`}>
-        {isVideo(project.images[0]) ? (
-          <video src={project.images[0]} className="object-cover w-full h-full work-card-img" muted playsInline loop autoPlay />
+        {isVideo(images[0]) ? (
+          <video src={images[0]} className="object-cover w-full h-full work-card-img" muted playsInline loop autoPlay />
         ) : (
           <div className="flex w-full h-full transition-transform duration-500 ease-in-out" style={{ transform: `translateX(-${currentSlide * 100}%)` }}>
-            {project.images.map((img) => (
+            {images.map((img) => (
               <div key={img} className="relative w-full h-full flex-shrink-0">
                 <AppImage 
                     src={img} 
-                    alt={project.alt} 
+                    alt={alt} 
                     fill 
                     className="object-cover work-card-img" 
                     style={imageStyle} 
@@ -245,13 +170,12 @@ function ProjectCard({ project, onClick }: { project: Project; onClick: (project
             ))}
           </div>
         )}
-        <div className="absolute inset-0 bg-gradient-to-t from-card via-card/30 to-transparent opacity-60 group-hover:opacity-80 transition-opacity duration-500 z-10" />
+        <div className="absolute inset-0 bg-gradient-to-t from-card via-card/30 to-transparent opacity-60 group-hover:opacity-85 transition-opacity duration-500 z-10" />
         
-        {/* Mostra il contatore solo se è un carosello che gira (meno di 10 slide) */}
-        {project.images.length > 1 && project.images.length < 10 && !isVideo(project.images[0]) && (
+        {images.length > 1 && images.length < 10 && !isVideo(images[0]) && (
           <div className="absolute top-3 right-3 z-20 bg-black/60 backdrop-blur-sm px-2 py-1 rounded text-[10px] font-mono text-white flex items-center gap-1 border border-white/10" style={{ borderRadius: '2px' }}>
             <Icon name="Square2StackIcon" size={12} />
-            <span>{currentSlide + 1} / {project.images.length}</span>
+            <span>{currentSlide + 1} / {images.length}</span>
           </div>
         )}
         
@@ -263,8 +187,8 @@ function ProjectCard({ project, onClick }: { project: Project; onClick: (project
       </div>
       <div className="px-4 py-3 flex items-center justify-between border-t border-border relative z-10">
         <div className="overflow-hidden pr-2">
-          <p className="text-sm font-semibold text-foreground truncate">{project.title}</p>
-          <p className="text-xs text-muted-foreground mt-0.5 truncate">{project.description}</p>
+          <p className="text-sm font-semibold text-foreground truncate">{title}</p>
+          <p className="text-xs text-muted-foreground mt-0.5 truncate">{description}</p>
         </div>
         <Icon name="ArrowUpRightIcon" size={16} className="text-muted-foreground group-hover:text-primary transition-colors flex-shrink-0" />
       </div>
@@ -273,21 +197,27 @@ function ProjectCard({ project, onClick }: { project: Project; onClick: (project
 }
 
 export default function WorkGallery() {
-  const [activeFilter, setActiveFilter] = useState<Category>('Tutte');
-  const [lightboxProject, setLightboxProject] = useState<Project | null>(null);
+  const { t } = useTranslation();
+  const [activeFilter, setActiveFilter] = useState<CategoryKey>('tutte');
+  const [lightboxProject, setLightboxProject] = useState<any | null>(null);
   const [lightboxImageIndex, setLightboxImageIndex] = useState<number>(0);
   const [isZoomed, setIsZoomed] = useState<boolean>(false);
   const sectionRef = useRef<HTMLElement>(null);
-  const videoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
-    if (videoRef.current) videoRef.current.volume = 0.3;
-    setIsZoomed(false);
-  }, [lightboxProject, lightboxImageIndex]);
+    if (lightboxProject) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = 'unset';
+    }
+    return () => { document.body.style.overflow = 'unset'; };
+  }, [lightboxProject]);
 
-  const filtered = activeFilter === 'Tutte' ? projects : projects.filter((p) => p.category === activeFilter);
+  const filtered = activeFilter === 'tutte' 
+    ? projectData 
+    : projectData.filter((p) => p.categoryKey === activeFilter);
 
-  const openLightbox = useCallback((project: Project) => {
+  const openLightbox = useCallback((project: any) => {
     setLightboxProject(project);
     setLightboxImageIndex(0);
     setIsZoomed(false);
@@ -331,10 +261,10 @@ export default function WorkGallery() {
       });
     }, { threshold: 0.01 });
     els.forEach((el) => observer.observe(el));
-    return () => window.disconnect();
+    return () => observer.disconnect();
   }, [activeFilter]);
 
-  const handleShowAllCategory = (cat: Category) => {
+  const handleShowAllCategory = (cat: CategoryKey) => {
     setActiveFilter(cat);
     sectionRef.current?.scrollIntoView({ behavior: 'smooth' });
   };
@@ -345,53 +275,56 @@ export default function WorkGallery() {
   };
 
   return (
-    <section id="work" ref={sectionRef} className="relative py-24 px-6 z-10">
-      <div className="max-w-7xl mx-auto">
-        <div className="animate-in-blur flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-          <h2 className="font-display font-black text-section-lg leading-tight text-foreground">I Lavori</h2>
-        </div>
-        <div className="animate-in-blur flex flex-wrap gap-2 mb-14">
-          {categories.map((cat) => (
-            <button key={cat} onClick={() => setActiveFilter(cat)} className={`filter-btn px-4 py-2 text-xs font-mono uppercase tracking-widest ${activeFilter === cat ? 'active' : ''}`} style={{ borderRadius: '2px' }}>
-              {cat}
-            </button>
-          ))}
-        </div>
-        {activeFilter === 'Tutte' && (
-          <div className="space-y-20">
-            {contentCategories.map((cat) => {
-              const catProjects = projects.filter((p) => p.category === cat);
-              if (catProjects.length === 0) return null;
-              return (
-                <div key={cat} className="animate-in-blur space-y-6">
-                  <div className="flex items-center justify-between border-b border-border pb-3">
-                    <h3 className="text-xl font-display font-bold text-foreground tracking-tight">{cat}</h3>
-                  </div>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-                    {catProjects.slice(0, 4).map((p) => (
-                      <ProjectCard key={p.id} project={p} onClick={openLightbox} />
-                    ))}
-                  </div>
-                  <div className="flex justify-start pt-2">
-                    <button onClick={() => handleShowAllCategory(cat)} className="group flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-primary hover:text-foreground transition-colors">
-                      <span>Mostra tutti i {cat}</span>
-                      <Icon name="ArrowLongRightIcon" size={16} className="transform group-hover:translate-x-1 transition-transform" />
-                    </button>
-                  </div>
-                </div>
-              );
-            })}
+    <>
+      <section id="work" ref={sectionRef} className="relative py-24 px-6 z-10">
+        <div className="max-w-7xl mx-auto">
+          <div className="animate-in-blur flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+            <h2 className="font-display font-black text-section-lg leading-tight text-foreground">{t('sectionTitle')}</h2>
           </div>
-        )}
-        {activeFilter !== 'Tutte' && (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {filtered.map((p) => <ProjectCard key={p.id} project={p} onClick={openLightbox} />)}
+          <div className="animate-in-blur flex flex-wrap gap-2 mb-14">
+            {categoriesList.map((cat) => (
+              <button key={cat} onClick={() => setActiveFilter(cat)} className={`filter-btn px-4 py-2 text-xs font-mono uppercase tracking-widest ${activeFilter === cat ? 'active' : ''}`} style={{ borderRadius: '2px' }}>
+                {t(`categories.${cat}`)}
+              </button>
+            ))}
           </div>
-        )}
-      </div>
+          {activeFilter === 'tutte' && (
+            <div className="space-y-20">
+              {contentCategoriesKeys.map((cat) => {
+                const catProjects = projectData.filter((p) => p.categoryKey === cat);
+                if (catProjects.length === 0) return null;
+                return (
+                  <div key={cat} className="animate-in-blur space-y-6">
+                    <div className="flex items-center justify-between border-b border-border pb-3">
+                      <h3 className="text-xl font-display font-bold text-foreground tracking-tight">{t(`categories.${cat}`)}</h3>
+                    </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+                      {catProjects.slice(0, 4).map((p) => (
+                        <ProjectCard key={p.id} projectKey={p.translationKey} images={p.images} categoryKey={p.categoryKey} onClick={openLightbox} />
+                      ))}
+                    </div>
+                    <div className="flex justify-start pt-2">
+                      <button onClick={() => handleShowAllCategory(cat)} className="group flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-primary hover:text-foreground transition-colors">
+                        <span>{t('labels.showAll')} {t(`categories.${cat}`)}</span>
+                        <Icon name="ArrowLongRightIcon" size={16} className="transform group-hover:translate-x-1 transition-transform" />
+                      </button>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+          {activeFilter !== 'tutte' && (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {filtered.map((p) => <ProjectCard key={p.id} projectKey={p.translationKey} images={p.images} categoryKey={p.categoryKey} onClick={openLightbox} />)}
+            </div>
+          )}
+        </div>
+      </section>
 
+      {/* LIGHTBOX ISOLATO FUORI DALLA SECTION */}
       {lightboxProject && (
-        <div className="lightbox-overlay fixed inset-0 z-50 bg-background/95 backdrop-blur-xl flex items-center justify-center p-4 select-none" onClick={closeLightbox}>
+        <div className="fixed inset-0 z-[99999] flex items-center justify-center p-4 bg-background/95 backdrop-blur-xl select-none" onClick={closeLightbox}>
           <div className="lightbox-content relative max-w-4xl w-full bg-card border border-border overflow-hidden flex flex-col h-[85vh] md:h-auto" style={{ borderRadius: '4px' }} onClick={(e) => e.stopPropagation()}>
             <div className="absolute top-4 right-4 z-20">
               <button onClick={closeLightbox} className="w-9 h-9 rounded-full bg-background/80 border border-border flex items-center justify-center hover:border-primary transition-colors"><Icon name="XMarkIcon" size={18} /></button>
@@ -404,7 +337,7 @@ export default function WorkGallery() {
                   className="flex w-full h-full transition-transform duration-500 ease-in-out" 
                   style={{ transform: `translateX(-${lightboxImageIndex * 100}%)` }}
                 >
-                  {lightboxProject.images.map((img, i) => (
+                  {lightboxProject.images.map((img: string, i: number) => (
                     <div key={i} className="relative w-full h-full flex-shrink-0 flex items-center justify-center">
                       <AppImage 
                         src={img} 
@@ -420,7 +353,7 @@ export default function WorkGallery() {
               )}
               {lightboxProject.images.length > 1 && !isVideo(lightboxProject.images[0]) && (
                 <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex gap-1.5 bg-background/60 backdrop-blur-sm px-3 py-1.5 rounded-full border border-border/40 z-10">
-                  {lightboxProject.images.map((_, i) => <div key={i} className={`h-1.5 rounded-full transition-all duration-300 ${i === lightboxImageIndex ? 'w-4 bg-primary' : 'w-1.5 bg-muted-foreground/40'}`} />)}
+                  {lightboxProject.images.map((_: any, i: number) => <div key={i} className={`h-1.5 rounded-full transition-all duration-300 ${i === lightboxImageIndex ? 'w-4 bg-primary' : 'w-1.5 bg-muted-foreground/40'}`} />)}
                 </div>
               )}
             </div>
@@ -441,6 +374,6 @@ export default function WorkGallery() {
           </div>
         </div>
       )}
-    </section>
+    </>
   );
 }

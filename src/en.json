@@ -1,0 +1,166 @@
+{
+  "sectionTitle": "Portfolio",
+  "categories": {
+    "tutte": "All",
+    "social": "Social Media & Video",
+    "metaAds": "Meta ADS",
+    "grafica": "Graphic & Print",
+    "fotografie": "Photography"
+  },
+  "about": {
+    "title": "About Me",
+    "bio": "Young creative with a strong passion for visual and multimedia communication. Detail-oriented and a strong team player, eager to grow professionally and contribute innovative ideas to graphic and digital projects.",
+    "programsTitle": "Software",
+    "experiencesTitle": "Work Experience",
+    "concludedLabel": "Completed",
+    "educationTitle": "Education & Training",
+    "contactsTitle": "Direct Contacts",
+    "experiences": [
+      {
+        "period": "11/02/2025 – 05/13/2026",
+        "company": "Anima Digitale – Mantova",
+        "role": "Internship – Junior Graphic Designer",
+        "concluded": true,
+        "points": [
+          "Social media channel management, from editorial planning to content publishing, including photo and video shoots.",
+          "Production of creative materials and optimization of communication to increase engagement and visibility.",
+          "Autonomous management of projects and clients, handling direct relationships and defining strategies and content.",
+          "Support for digital advertising activities via Meta Ads."
+        ]
+      },
+      {
+        "period": "05/13/2024 – 05/31/2024",
+        "company": "Siglacom Group – Mantova",
+        "role": "Internship (PCTO) – Graphic & Multimedia Assistant",
+        "concluded": true,
+        "points": [
+          "Collaboration with development teams for website design and implementation.",
+          "Creation of graphic materials for social media, banners, and editorial projects using Adobe Creative Suite.",
+          "Photo retouching, layout design, and full management of graphic projects."
+        ]
+      }
+    ],
+    "education": {
+      "school": "I.I.S. Carlo d'Arco – Mantova",
+      "degree": "Diploma in Graphics and Communication",
+      "period": "2020 – 2025",
+      "points": [
+        "Design and creation of graphic and multimedia content for print and web.",
+        "Creation, editing, and animation of videos with Premiere Pro and After Effects.",
+        "Advanced use of cameras and execution of photo and video shoots."
+      ]
+    }
+  },
+  "labels": {
+    "showAll": "Show all"
+  },
+  "hero": {
+    "titlePrefix": "Graphic",
+    "titleHighlight": "Designer",
+    "titleSuffix": "& Videomaker",
+    "description": "I create visual solutions and multimedia content that make brands unforgettable.",
+    "ctaWork": "View Work",
+    "ctaAbout": "About Me",
+    "openToWork": "Open to Work",
+    "location": "Mantua, Italy"
+  },
+  "nav": { "work": "Work", "about": "About Me" },
+  "projects": {
+    "postMerch": {
+      "title": "Custom Merch Design & Promotion — Ugly CrossFit Mantova",
+      "description": "A branding project applied to the fitness world: from designing the graphics for Ugly CrossFit Mantova's new merch line to creating the promotional post for the collection launch.\n\nStarting from the client's guidelines, I developed a visual direction capable of representing the gym's energy and identity, creating designs intended for both the merchandise line and its digital communication.",
+      "alt": "Custom merchandise design and promotion for Ugly CrossFit Mantova",
+      "tag": "Social"
+    },
+    "investimento": {
+      "title": "Crowdfunding Campaign — Immobili e Soluzioni",
+      "description": "Creation of a social media carousel for Instagram and Facebook dedicated to the Immobili e Soluzioni crowdfunding campaign.\n\nI developed the visual communication for the project, turning the campaign's information into clear and accessible content for the target audience. I crafted a clean and understandable design, building a visual connection between the slides to guide the user through the reading experience and encourage swiping.",
+      "alt": "Crowdfunding campaign carousel for Immobili e Soluzioni",
+      "tag": "Social"
+    },
+    "dizionario": {
+      "title": "Real Estate Informational Format — Immobili e Soluzioni",
+      "description": "Production of an Instagram and TikTok reel dedicated to an Immobili e Soluzioni informational format, designed to simply explain various real estate terms and build greater engagement with the community.\n\nI handled the entire content production, from shooting preparation to filming and final editing. I also created the intro sequence and motion graphics elements, developing a dynamic communication style consistent with the format.",
+      "alt": "Real Estate informational reel format for Immobili e Soluzioni",
+      "tag": "Video"
+    },
+    "cristellaSpot": {
+      "title": "Yamaha R125 Motorcycle Commercial",
+      "description": "Creation of an advertising spot dedicated to the Yamaha R125, aiming to highlight the character and performance of the vehicle through dynamic and engaging visual communication.\n\nI handled the shooting and video editing, focusing on pacing, montage, and visual choices to convey the energy, power, and emotions tied to the motorcycle riding experience.",
+      "alt": "Yamaha R125 motorcycle advertising commercial spot",
+      "tag": "Video"
+    },
+    "ads1": {
+      "title": "Course & Grant Promotion — Anima Digitale",
+      "description": "Production of a promotional reel for Anima Digitale, a training center accredited by the Lombardy Region, aiming to promote available courses and a campaign linked to a funding grant.\n\nI handled the entire content production, from shooting preparation to filming and final editing. I specifically focused on building the initial hook, the narrative structure, and the editing rhythm to maximize user retention and capture attention from the very first seconds.",
+      "alt": "Promotional reel for training courses and grants by Anima Digitale",
+      "tag": "Meta ADS"
+    },
+    "finaleAdsAi": {
+      "title": "AI Course Promotion — Anima Digitale",
+      "description": "Production of a promotional reel for Anima Digitale dedicated to promoting an artificial intelligence course, aiming to showcase the creative and practical possibilities offered by AI tools.\n\nI curated the content creation by selecting and organizing various B-rolls generated with artificial intelligence tools, building a visual sequence that highlights the technology's potential. The video was structured and optimized for the Meta Ads format, with a strong focus on clarity, rhythm, and visual impact in the opening seconds.",
+      "alt": "Promotional reel for an AI course by Anima Digitale",
+      "tag": "Meta ADS"
+    },
+    "lavoro3": {
+      "title": "AI Adoption Courses Promotion — Anima Digitale",
+      "description": "Creation of a static post to promote Anima Digitale's AI Adoption courses, designed to immediately communicate the value of artificial intelligence training.\n\nI developed a minimal and impactful design, based on a strong visual contrast between light elements and a dark background, with an information hierarchy studied to capture attention upon first view. The use of essential graphic elements and emojis helped make the communication more modern, clean, and consistent with the Meta Ads advertising format.",
+      "alt": "Static graphic post for AI Adoption courses promotion by Anima Digitale",
+      "tag": "Meta ADS"
+    },
+    "motionLogo": {
+      "title": "Motion Logo Reveal",
+      "description": "Cinematic logo animation with particle effects.",
+      "alt": "Motion graphic frame with neon elements and kinetic typography",
+      "tag": "Motion"
+    },
+    "kineticTypography": {
+      "title": "Kinetic Typography Ad",
+      "description": "Text-driven animated ad for a fintech campaign.",
+      "alt": "Still frame motion graphic with flying letters on black background",
+      "tag": "Motion"
+    },
+    "cristellaPackaging": {
+      "title": "Brand Identity & Packaging Design — Tapioca Dreams",
+      "description": "Complete visual identity and packaging design for a new tapioca brand targeted at the bubble tea market.\n\nI developed the project starting from scratch, defining the brand concept, visual language, and packaging graphics. The design was studied and optimized for print, with a strong focus on product rendering, brand recognition, and visual identity consistency.",
+      "alt": "Tapioca Dreams brand identity and packaging design",
+      "tag": "Graphic"
+    },
+    "cristellaInfografica": {
+      "title": "Traditional Ramen Preparation Infographic",
+      "description": "Creation of an illustrative infographic dedicated to the preparation of traditional ramen, designed as a step-by-step visual guide.\n\nI developed a design inspired by Japanese culture, utilizing color palettes, textures, and graphic details capable of evoking traditional Japanese aesthetics. The project combines informational clarity and stylistic research, creating a clean and engaging composition that guides the user through understanding the preparation process.",
+      "alt": "Traditional ramen preparation step-by-step infographic",
+      "tag": "Graphic"
+    },
+    "slides16": {
+      "title": "Brand Identity & Guidelines — DreamPods",
+      "description": "Complete visual identity design for DreamPods, a Bluetooth headphone brand created from scratch, featuring logo development and its corresponding brand usage manual.\n\nI defined all fundamental elements of the brand identity, including the logo, color palette, fonts, application rules, and visual guidelines. The project was presented through a series of slides dedicated to brand usage, enriched with mockups and practical applications to demonstrate the consistency and versatility of the developed identity.",
+      "alt": "DreamPods brand identity and guidelines presentation slides",
+      "tag": "Graphic"
+    },
+    "shootingProdotto": {
+      "title": "Dance Photoshoot — Liceo Isabella d’Este",
+      "description": "Creation of a photoshoot dedicated to the dancers of Liceo Isabella d’Este, aiming to capture the movement, elegance, and expressiveness of dance through imagery.\n\nI handled the shooting and post-production, focusing on color grading and the overall atmosphere of the images. The project features warm-toned photography and a delicate, harmonious aesthetic designed to highlight both the dancers' personalities and the details of their gestures and movement.",
+      "alt": "Dance photoshoot for Liceo Isabella d’Este dancers",
+      "tag": "Photography"
+    },
+    "shootingBrand": {
+      "title": "HYROX Training Photoshoot — Ugly CrossFit Mantova",
+      "description": "Realization of a photoshoot during an HYROX training session for Ugly CrossFit Mantova, with the goal of capturing the energy and values of the community through photography.\n\nI handled the shooting and post-production, capturing moments of collaboration, mutual support, and sharing among the athletes. The project focuses on the human aspect of the gym, highlighting the emotions, smiles, and sense of belonging that define the community experience.",
+      "alt": "HYROX training photoshoot for Ugly CrossFit Mantova athletes",
+      "tag": "Photography"
+    },
+    "lavoro4": {
+      "title": "Artificial Intelligence Master Promotion — Anima Digitale",
+      "description": "Creation of a static post to promote the grant for Anima Digitale's Artificial Intelligence Master's program.\n\nI developed a clean and professional design, structured to highlight the course's key information and capture audience attention. Featuring the portraits of the two professionals presenting the master's adds a human element to the communication, fostering greater closeness and trust with the user. The graphic maintains an essential style consistent with the Meta Ads advertising format.",
+      "alt": "Static graphic post for the AI Master's program promotion by Anima Digitale",
+      "tag": "Meta ADS"
+    },
+    "progettoStillLife": {
+      "title": "Zara Perfume Product Photoshoot",
+      "description": "Creation of a photoshoot dedicated to a Zara perfume, aiming to enhance its identity and characteristics through premium visual communication.\n\nI handled the shooting and post-production, developing a warm and sophisticated aesthetic in line with the product's notes and character. Through product photography, still life settings, and lifestyle shots, I created an elegant and textural atmosphere capable of conveying the sensations and mood associated with the fragrance.",
+      "alt": "Zara perfume product and still life photoshoot",
+      "tag": "Photography"
+    }
+  }
+}

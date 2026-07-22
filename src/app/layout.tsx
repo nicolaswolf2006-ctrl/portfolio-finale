@@ -2,6 +2,7 @@ import React from 'react';
 import type { Metadata, Viewport } from 'next';
 import { DM_Sans, Fraunces } from 'next/font/google';
 import '../styles/tailwind.css';
+import I18nBootstrap from '../components/I18nBootstrap';
 
 const dmSans = DM_Sans({
   subsets: ['latin'],
@@ -45,6 +46,7 @@ export default function RootLayout({
       className={`${dmSans.variable} ${fraunces.variable}`}
     >
       <body className={dmSans.className}>
+        <I18nBootstrap />
         {children}
 
         <script type="module" async src="https://static.rocket.new/rocket-web.js?_cfg=https%3A%2F%2Fcreativefo7254back.builtwithrocket.new&_be=https%3A%2F%2Fappanalytics.rocket.new&_v=0.1.18" />

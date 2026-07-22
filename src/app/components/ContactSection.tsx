@@ -56,7 +56,6 @@ export default function ContactSection() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    // Mock submit handler — connect to backend/email service here
     setSubmitted(true);
   };
 
@@ -93,7 +92,7 @@ export default function ContactSection() {
             {/* Contact details */}
             <div className="animate-in-blur space-y-4">
               {[
-                { icon: 'EnvelopeIcon', label: 'hello@creativefolio.co' },
+                { icon: 'EnvelopeIcon', label: 'cristella.nicolas@gmail.com' },
                 { icon: 'MapPinIcon', label: 'Available Worldwide · Remote' },
                 { icon: 'ClockIcon', label: 'Typically replies within 24hrs' },
               ].map((item, i) => (

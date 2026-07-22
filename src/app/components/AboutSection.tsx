@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useEffect, useRef } from 'react';
-import Icon from '@/components/ui/AppIcon';
+import { useTranslation } from 'react-i18next';
 
 const programs = [
   'Adobe Photoshop',
@@ -14,30 +14,18 @@ const programs = [
   'Google Workspace',
 ];
 
-const experiences = [
-{
-  period: '02/11/2025 – Oggi',
-  company: 'Anima Digitale – Mantova',
-  role: 'Tirocinio – Junior Graphic Designer',
-  points: [
-  'Gestione dei canali social, dalla definizione del piano editoriale alla pubblicazione dei contenuti, con realizzazione di shooting fotografici e video.',
-  'Produzione di materiali creativi, ottimizzazione della comunicazione per incrementare engagement e visibilità.',
-  'Gestione autonoma di progetti e clientes, curando il rapporto directo e definendo strategie e contenuti.',
-  'Supporto alle attività di advertising digitale tramite Meta Ads.']
-},
-{
-  period: '13/05/2024 – 31/05/2024',
-  company: 'Siglacom Group – Mantova',
-  role: 'PCTO – Assistente Grafico e Multimediale',
-  concluded: true,
-  points: [
-  'Collaborazione con i team di sviluppo per la progettazione e l\'implementazione di siti web.',
-  'Creazione di materiali grafici per social media, banner e progetti editoriali con Adobe Creative Suite.',
-  'Attività di fotoritocco, impaginazione e gestione completa di progetti grafici.']
-}];
-
 export default function AboutSection() {
+  const { t, i18n } = useTranslation();
   const sectionRef = useRef<HTMLElement>(null);
+  const [, setForceUpdate] = React.useState({});
+
+  useEffect(() => {
+    const handleLanguageChanged = () => setForceUpdate({});
+    i18n.on('languageChanged', handleLanguageChanged);
+    return () => {
+      i18n.off('languageChanged', handleLanguageChanged);
+    };
+  }, [i18n]);
 
   useEffect(() => {
     const els = sectionRef.current?.querySelectorAll('.animate-in-blur');
@@ -57,6 +45,17 @@ export default function AboutSection() {
     return () => observer.disconnect();
   }, []);
 
+  // Recupera array dinamici tradotti o fallback sicuri
+  const experiences = t('about.experiences', { returnObjects: true }) as Array<{
+    period: string;
+    company: string;
+    role: string;
+    concluded?: boolean;
+    points: string[];
+  }>;
+
+  const educationPoints = t('about.education.points', { returnObjects: true }) as string[];
+
   return (
     <section
       id="about"
@@ -70,7 +69,7 @@ export default function AboutSection() {
         {/* Section header */}
         <div className="animate-in-blur mb-16">
           <h2 className="font-display font-black text-section-lg leading-tight text-foreground">
-            Chi Sono
+            {t('about.title', 'Chi Sono')}
           </h2>
         </div>
 
@@ -81,16 +80,17 @@ export default function AboutSection() {
             {/* Bio */}
             <div className="animate-in-blur space-y-4">
               <p className="text-lg text-foreground leading-relaxed">
-                Giovane creativo con interesse per la comunicazione visiva e multimediale.
-                Attento ai dettagli e capace di lavorare in team, desideroso di crescere
-                professionalmente e contribuire con idee innovative a progetti grafici e digitali.
+                {t(
+                  'about.bio',
+                  'Giovane creativo con interesse per la comunicazione visiva e multimediale. Attento ai dettagli e capace di lavorare in team, desideroso di crescere professionalmente e contribuire con idee innovative a progetti grafici e digitali.'
+                )}
               </p>
             </div>
 
             {/* Skills */}
             <div className="animate-in-blur space-y-4">
               <p className="text-xs font-mono uppercase tracking-widest text-muted-foreground mb-4">
-                Programmi
+                {t('about.programsTitle', 'Programmi')}
               </p>
               <div className="flex flex-wrap gap-2">
                 {programs.map((program) => (
@@ -107,68 +107,64 @@ export default function AboutSection() {
             {/* Esperienze */}
             <div className="animate-in-blur space-y-6">
               <p className="text-xs font-mono uppercase tracking-widest text-muted-foreground mb-4">
-                Esperienze Lavorative
+                {t('about.experiencesTitle', 'Esperienze Lavorative')}
               </p>
-              {experiences.map((exp, i) =>
-                <div key={i} className="bg-card border border-border p-5 space-y-3" style={{ borderRadius: '4px' }}>
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
-                    <div>
-                      <p className="text-sm font-bold text-foreground">{exp.company}</p>
-                      <p className="text-xs font-mono text-primary uppercase tracking-widest mt-0.5">{exp.role}</p>
+              {Array.isArray(experiences) && experiences.map((exp, i) => {
+                const isAnimaDigitale = exp.company.toLowerCase().includes('anima digitale');
+                const displayedRole = isAnimaDigitale ? 'Graphic Designer / Social Media Manager' : exp.role;
+
+                return (
+                  <div key={i} className="bg-card border border-border p-5 space-y-3" style={{ borderRadius: '4px' }}>
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                      <div>
+                        <p className="text-sm font-bold text-foreground">{exp.company}</p>
+                        <p className="text-xs font-mono text-primary uppercase tracking-widest mt-0.5">{displayedRole}</p>
+                      </div>
                     </div>
-                    <div className="flex flex-col items-start sm:items-end gap-1">
-                      <span className="text-xs font-mono text-muted-foreground whitespace-nowrap">{exp.period}</span>
-                      {exp.concluded && (
-                        <span className="text-xs font-mono px-2 py-0.5 bg-border text-muted-foreground" style={{ borderRadius: '2px' }}>
-                          Concluso
-                        </span>
-                      )}
-                    </div>
+                    <ul className="space-y-1.5">
+                      {Array.isArray(exp.points) && exp.points.map((point, j) => (
+                        <li key={j} className="flex items-start gap-2 text-xs text-muted-foreground leading-relaxed">
+                          <span className="w-1 h-1 rounded-full bg-primary mt-1.5 flex-shrink-0" />
+                          {point}
+                        </li>
+                      ))}
+                    </ul>
                   </div>
-                  <ul className="space-y-1.5">
-                    {exp.points.map((point, j) =>
-                      <li key={j} className="flex items-start gap-2 text-xs text-muted-foreground leading-relaxed">
-                        <span className="w-1 h-1 rounded-full bg-primary mt-1.5 flex-shrink-0" />
-                        {point}
-                      </li>
-                    )}
-                  </ul>
-                </div>
-              )}
+                );
+              })}
             </div>
 
             {/* Istruzione */}
             <div className="animate-in-blur">
               <p className="text-xs font-mono uppercase tracking-widest text-muted-foreground mb-4">
-                Istruzione e Formazione
+                {t('about.educationTitle', 'Istruzione e Formazione')}
               </p>
               <div className="bg-card border border-border p-5 space-y-3" style={{ borderRadius: '4px' }}>
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
                   <div>
-                    <p className="text-sm font-bold text-foreground">I.I.S. Carlo d&apos;Arco – Mantova</p>
-                    <p className="text-xs font-mono text-primary uppercase tracking-widest mt-0.5">Diploma in Grafica e Comunicazione</p>
+                    <p className="text-sm font-bold text-foreground">
+                      {t('about.education.school', "I.I.S. Carlo d'Arco – Mantova")}
+                    </p>
+                    <p className="text-xs font-mono text-primary uppercase tracking-widest mt-0.5">
+                      {t('about.education.degree', 'Diploma in Grafica e Comunicazione')}
+                    </p>
                   </div>
-                  <span className="text-xs font-mono text-muted-foreground">2020 – 2025</span>
                 </div>
                 <ul className="space-y-1.5">
-                  {[
-                    'Progettazione e realizzazione di contenuti grafici e multimediali per stampa e web.',
-                    'Creazione, montaggio e animazione di video con Premiere Pro e After Effects.',
-                    'Utilizzo avanzato di macchine fotografiche e realizzazione di servizi fotografici e video.'
-                  ].map((point, j) =>
+                  {Array.isArray(educationPoints) && educationPoints.map((point, j) => (
                     <li key={j} className="flex items-start gap-2 text-xs text-muted-foreground leading-relaxed">
                       <span className="w-1 h-1 rounded-full bg-primary mt-1.5 flex-shrink-0" />
                       {point}
                     </li>
-                  )}
+                  ))}
                 </ul>
               </div>
             </div>
 
-            {/* In fondo inseriti i contatti corretti ed aggiornati */}
+            {/* Contatti Diretti */}
             <div className="animate-in-blur pt-4">
               <p className="text-xs font-mono uppercase tracking-widest text-muted-foreground mb-4">
-                Contatti Diretti
+                {t('about.contactsTitle', 'Contatti Diretti')}
               </p>
               <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-8 font-display text-base font-medium">
                 <a 
@@ -176,12 +172,6 @@ export default function AboutSection() {
                   className="text-foreground hover:text-primary transition-colors duration-200 underline decoration-primary/30 underline-offset-4"
                 >
                   cristella.nicolas@gmail.com
-                </a>
-                <a 
-                  href="tel:+393927619666" 
-                  className="text-foreground hover:text-primary transition-colors duration-200"
-                >
-                  +39 392 761 9666
                 </a>
               </div>
             </div>

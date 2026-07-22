@@ -139,10 +139,18 @@
     background: rgba(124, 58, 237, 0.08);
   }
 
+  /* MODALE E LIGHTBOX CON Z-INDEX ASSOLUTO */
   .lightbox-overlay {
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 99998 !important;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
     animation: fadeInOverlay 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   }
   .lightbox-content {
+    position: fixed !important;
+    z-index: 99999 !important;
     animation: scaleInContent 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   }
 
@@ -235,7 +243,3 @@
 .marquee-track {
   animation: marqueeScroll 30s linear infinite;
 }
-
-
-
-																				
