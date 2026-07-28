@@ -322,55 +322,71 @@ export default function WorkGallery() {
         </div>
       </section>
 
-      {/* LIGHTBOX ISOLATO FUORI DALLA SECTION */}
+      {/* LIGHTBOX OTTIMIZZATO PER MOBILE */}
       {lightboxProject && (
-        <div className="fixed inset-0 z-[99999] flex items-center justify-center p-4 bg-background/95 backdrop-blur-xl select-none" onClick={closeLightbox}>
-          <div className="lightbox-content relative max-w-4xl w-full bg-card border border-border overflow-hidden flex flex-col h-[85vh] md:h-auto" style={{ borderRadius: '4px' }} onClick={(e) => e.stopPropagation()}>
-            <div className="absolute top-4 right-4 z-20">
+        <div className="fixed inset-0 z-[99999] flex items-center justify-center p-2 sm:p-4 bg-background/95 backdrop-blur-xl select-none overflow-y-auto" onClick={closeLightbox}>
+          <div className="lightbox-content relative max-w-4xl w-full bg-card border border-border overflow-y-auto md:overflow-hidden flex flex-col my-auto max-h-[96vh] sm:max-h-[90vh]" style={{ borderRadius: '4px' }} onClick={(e) => e.stopPropagation()}>
+            <div className="absolute top-4 right-4 z-30">
               <button onClick={closeLightbox} className="w-9 h-9 rounded-full bg-background/80 border border-border flex items-center justify-center hover:border-primary transition-colors"><Icon name="XMarkIcon" size={18} /></button>
             </div>
-            <div className={`relative flex-1 md:aspect-[16/9] w-full bg-black/40 flex items-center justify-center overflow-hidden`}>
-              {isVideo(lightboxProject.images[lightboxImageIndex]) ? (
-                 <video src={lightboxProject.images[lightboxImageIndex]} className="max-w-full max-h-full aspect-[16/9] object-contain" controls autoPlay playsInline />
-              ) : (
-                <div 
-                  className="flex w-full h-full transition-transform duration-500 ease-in-out" 
-                  style={{ transform: `translateX(-${lightboxImageIndex * 100}%)` }}
-                >
-                  {lightboxProject.images.map((img: string, i: number) => (
-                    <div key={i} className="relative w-full h-full flex-shrink-0 flex items-center justify-center">
-                      <AppImage 
-                        src={img} 
-                        alt={lightboxProject.alt} 
-                        fill 
-                        className="object-contain" 
-                        style={lightboxProject.id === 9 ? { objectPosition: '40% center' } : {}} 
-                        priority 
-                      />
-                    </div>
-                  ))}
-                </div>
-              )}
-              {lightboxProject.images.length > 1 && !isVideo(lightboxProject.images[0]) && (
-                <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex gap-1.5 bg-background/60 backdrop-blur-sm px-3 py-1.5 rounded-full border border-border/40 z-10">
-                  {lightboxProject.images.map((_: any, i: number) => <div key={i} className={`h-1.5 rounded-full transition-all duration-300 ${i === lightboxImageIndex ? 'w-4 bg-primary' : 'w-1.5 bg-muted-foreground/40'}`} />)}
-                </div>
-              )}
-            </div>
-            <div className="px-6 py-5 flex items-center justify-between gap-4 border-t border-border bg-card z-10 flex-shrink-0">
-              <div>
-                <span className="text-xs font-mono text-primary uppercase tracking-widest">{lightboxProject.tag}</span>
-                <h3 className="text-lg font-display font-bold text-foreground mt-1">{lightboxProject.title}</h3>
-                <p className="text-sm text-muted-foreground mt-1">{lightboxProject.description}</p>
+            
+            {/* Struttura Responsive: Su mobile l'immagine e i controlli delle slide sono sopra, tutto il testo scorre sotto */}
+            <div className="flex flex-col w-full">
+              
+              {/* Contenitore Immagine/Video più grande su mobile */}
+              <div className={`relative w-full aspect-[4/5] sm:aspect-[16/9] bg-black/40 flex items-center justify-center overflow-hidden flex-shrink-0`}>
+                {isVideo(lightboxProject.images[lightboxImageIndex]) ? (
+                   <video src={lightboxProject.images[lightboxImageIndex]} className="w-full h-full object-contain" controls autoPlay playsInline />
+                ) : (
+                  <div 
+                    className="flex w-full h-full transition-transform duration-500 ease-in-out" 
+                    style={{ transform: `translateX(-${lightboxImageIndex * 100}%)` }}
+                  >
+                    {lightboxProject.images.map((img: string, i: number) => (
+                      <div key={i} className="relative w-full h-full flex-shrink-0 flex items-center justify-center">
+                        <AppImage 
+                          src={img} 
+                          alt={lightboxProject.alt} 
+                          fill 
+                          className="object-contain" 
+                          style={lightboxProject.id === 9 ? { objectPosition: '40% center' } : {}} 
+                          priority 
+                        />
+                      </div>
+                    ))}
+                  </div>
+                )}
+                {lightboxProject.images.length > 1 && !isVideo(lightboxProject.images[0]) && (
+                  <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex gap-1.5 bg-background/60 backdrop-blur-sm px-3 py-1.5 rounded-full border border-border/40 z-20">
+                    {lightboxProject.images.map((_: any, i: number) => <div key={i} className={`h-1.5 rounded-full transition-all duration-300 ${i === lightboxImageIndex ? 'w-4 bg-primary' : 'w-1.5 bg-muted-foreground/40'}`} />)}
+                  </div>
+                )}
               </div>
+
+              {/* Pulsanti di navigazione slide posizionati subito sotto l'immagine su mobile */}
               {lightboxProject.images.length > 1 && !isVideo(lightboxProject.images[0]) && (
-                <div className="flex items-center gap-2 flex-shrink-0">
-                  <button onClick={goPrev} className="w-10 h-10 border border-border flex items-center justify-center hover:border-primary transition-colors"><Icon name="ChevronLeftIcon" size={18} /></button>
-                  <span className="text-xs font-mono text-muted-foreground px-2">{lightboxImageIndex + 1} / {lightboxProject.images.length}</span>
-                  <button onClick={goNext} className="w-10 h-10 border border-border flex items-center justify-center hover:border-primary transition-colors"><Icon name="ChevronRightIcon" size={18} /></button>
+                <div className="flex items-center justify-between px-6 py-3 bg-card/90 border-b border-border z-20 flex-shrink-0">
+                  <button onClick={goPrev} className="flex items-center gap-1.5 px-3 py-1.5 border border-border text-xs font-mono uppercase tracking-wider hover:border-primary transition-colors" style={{ borderRadius: '2px' }}>
+                    <Icon name="ChevronLeftIcon" size={14} />
+                    <span>Prec</span>
+                  </button>
+                  <span className="text-xs font-mono text-muted-foreground">{lightboxImageIndex + 1} / {lightboxProject.images.length}</span>
+                  <button onClick={goNext} className="flex items-center gap-1.5 px-3 py-1.5 border border-border text-xs font-mono uppercase tracking-wider hover:border-primary transition-colors" style={{ borderRadius: '2px' }}>
+                    <span>Succ</span>
+                    <Icon name="ChevronRightIcon" size={14} />
+                  </button>
                 </div>
               )}
+
+              {/* Blocco testuale in basso (Titolo, Tag e Descrizione estesa senza comprimere l'immagine) */}
+              <div className="px-6 py-5 bg-card z-10 flex flex-col space-y-2">
+                <span className="text-xs font-mono text-primary uppercase tracking-widest">{lightboxProject.tag}</span>
+                <h3 className="text-lg md:text-xl font-display font-bold text-foreground">{lightboxProject.title}</h3>
+                <p className="text-sm text-muted-foreground leading-relaxed pt-1">{lightboxProject.description}</p>
+              </div>
+
             </div>
+
           </div>
         </div>
       )}
